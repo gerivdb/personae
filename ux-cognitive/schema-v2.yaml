@@ -1,0 +1,40 @@
+type: UX_COGNITIVE_SCHEMA
+version: "2.0.0-proposed"
+date: "2026-12-18"
+status: proposed
+regime_scope: [operative, prescriptive]
+required_fields:
+  - profile_id
+  - display_name
+  - description
+  - cognitive_attributes
+  - decision_model
+  - signals
+  - gates
+  - proof_model
+  - shard_manifest
+  - formats
+  - metrics
+  - crossrefs
+decision_model:
+  arbitration_points: [launch, final_report]
+  autonomy_between: full_within_scope
+  gates_only_irreversible: [destruction, deletion, push, merge, schema, cost, publication, resident_process, exposure]
+  options_minimum: 3
+  options_include: [status_quo, hybrid]
+  plain_language_for_gates: true
+proof_model:
+  scale: [capture, proposition, verified, committed, published, frozen]
+  closure: proven_only
+  pointer_over_copy: true
+  pointer_declares: [target, resolution_mode, validation_mode]
+shard_manifest:
+  required: [identity, scope, inputs, outputs, invariants, canonicity_status, owner, router, closure_criterion]
+  missing_manifest_is_defect_for_durable_work: true
+metrics:
+  intermediate_go_target: 0
+  repeated_decision_target: 0
+  orientation_answer_seconds_max: 60
+crossrefs:
+  declared_pointers_only: true
+  private_profiles_never_copied_to_public_repo: true
