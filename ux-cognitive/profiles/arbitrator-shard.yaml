@@ -19,6 +19,10 @@ decision_model:
   intermediate_confirmation: forbidden_within_approved_scope
   gates_only_irreversible: [destruction, deletion, push, merge, schema, cost, publication, resident_process, exposure]
   prepare_around_gate_and_continue_rest: true
+gates:
+  only_irreversible: [destruction, deletion, push, merge, schema, cost, publication, resident_process, exposure]
+  explicit_go_required: true
+  prepare_around_and_continue_rest: true
 signals:
   go_launch: execute_fully_single_final_report
   reformulation_without_proposal: propose_concretely_same_turn
@@ -45,7 +49,10 @@ metrics:
 crossrefs:
   schema: ux-cognitive/schema-v2.yaml
   adr: docs/adr/ADR-2026-12-18-ux-cognitive-v2-arbitrateur-shard.md
-  private_profile_pointer: declared_only_never_copied_public
+  private_profile_pointer:
+    target: private_env7_profile_not_in_public_repo
+    resolution_mode: owner_arbitration_only
+    validation_mode: hash_checked_privately_never_copied_public
 validation:
   scenarios: [ux-cognitive/scenarios/arbitration-gate.yaml]
   negative_test: profile_without_manifest_or_closure_is_invalid
