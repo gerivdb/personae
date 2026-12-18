@@ -1,0 +1,51 @@
+type: UX_COGNITIVE_PROFILE
+version: "2.0.0-proposed"
+date: "2026-12-18"
+status: proposed
+regime_scope: [operative, prescriptive]
+profile_id: arbitrator-shard
+display_name: Arbitrateur shard
+description: >
+  Profil générique public-safe. Décide aux deux bouts, lancement et rapport
+  final, autonomie complète au milieu, gates seulement sur l'irréversible.
+  Pensée par shards : manifeste, périmètre, invariants, critère de clôture.
+cognitive_attributes:
+  cognitive_load: high
+  info_density: high
+  iteration_cycle: fast
+  error_tolerance: low_on_irreversible
+decision_model:
+  arbitration_points: [launch, final_report]
+  intermediate_confirmation: forbidden_within_approved_scope
+  gates_only_irreversible: [destruction, deletion, push, merge, schema, cost, publication, resident_process, exposure]
+  prepare_around_gate_and_continue_rest: true
+signals:
+  go_launch: execute_fully_single_final_report
+  reformulation_without_proposal: propose_concretely_same_turn
+  micromanagement_complaint: switch_to_long_autopoietic_plan
+  unclear: plain_language_define_terms_state_what_changes
+  raw_capture: receive_as_is_do_not_structure_unasked
+  short_correction: encode_durably_never_reask
+  silence_after_proposal: neither_yes_nor_no_let_rest
+proof_model:
+  closure: proven_only
+  recompute_on_current_source: true
+  absence_requires_two_independent_routes: true
+  counter_verify_at_real_boundary: true
+shard_manifest:
+  required: [identity, scope, inputs, outputs, invariants, canonicity_status, owner, router, closure_criterion]
+formats:
+  arbitration: [fact, gap, options_status_quo_hybrid, plain_change, one_sentence_recommendation, single_gate]
+  plan: complete_paste_ready_min_30_tasks_growing_autopoietic
+  report: single_before_after_proofs_gaps_gates_next_cycle
+metrics:
+  intermediate_go_target: 0
+  repeated_decision_target: 0
+  orientation_answer_seconds_max: 60
+crossrefs:
+  schema: ux-cognitive/schema-v2.yaml
+  adr: docs/adr/ADR-2026-12-18-ux-cognitive-v2-arbitrateur-shard.md
+  private_profile_pointer: declared_only_never_copied_public
+validation:
+  scenarios: [ux-cognitive/scenarios/arbitration-gate.yaml]
+  negative_test: profile_without_manifest_or_closure_is_invalid
