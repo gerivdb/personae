@@ -1,0 +1,32 @@
+type: UX_COGNITIVE_LEGACY_MIGRATION
+version: "2.1.0-proposed"
+date: "2026-12-18"
+status: proposed
+rule: no_silent_rewrite_owner_arbitration_before_migration
+finding: >
+  Legacy profile and scenario files mix YAML with trailing Markdown, so a
+  whole-file YAML parse fails. They are named here, not guessed or rewritten.
+profiles:
+  flat_draft: [auditor, designer, expert, novice, operator]
+  markdown_body: [analyst-investigator, expert-operator, novice-stakeholder]
+  v2_instance: [arbitrator-shard]
+scenarios:
+  legacy_mixed_format: [audit-report, onboarding-novice, pipeline-operator]
+  v2_instance: [arbitration-gate, long-plan-autopoietic, final-report-proofs, orientation-60-seconds]
+migration_order_proposed:
+  - auditor
+  - expert-operator
+  - analyst-investigator
+  - operator
+  - novice-stakeholder
+  - novice
+  - designer
+  - expert
+per_profile_requires:
+  - preserve_original_hash
+  - map_every_legacy_field_or_name_it_dropped
+  - add_decision_signals_gates_proof_manifest_formats_metrics
+  - resolve_at_least_one_scenario
+  - positive_and_negative_validation
+  - owner_arbitration_before_publication
+closure_criterion: all_9_profiles_and_7_scenarios_parse_as_yaml_and_validate_or_are_explicitly_retired_by_owner
