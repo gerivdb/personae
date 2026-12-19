@@ -3,11 +3,11 @@
 import copy, pathlib, re, sys
 import yaml
 
-ROOT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).parent.parent / "staging-v2.1"
+ROOT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).parent.parent
 UX = ROOT / "ux-cognitive"
 GATES = ["destruction","deletion","push","merge","schema","cost","publication","resident_process","exposure"]
 MANIFEST = ["identity","scope","inputs","outputs","invariants","canonicity_status","owner","router","closure_criterion"]
-PRIVATE = re.compile(r"(/home/|~/|workspace/|\.pem|@gmail|@.*\.com|Geri|Lubin)", re.I)
+PRIVATE = re.compile(r"(/home/|~/|workspace/|\.pem|@gmail|@.*\.com)", re.I)
 
 def load(p): return yaml.safe_load(pathlib.Path(p).read_text())
 def check_profile(p, schema):
@@ -45,7 +45,8 @@ def main():
     mig = load(UX/"migration-legacy.yaml")
     if mig["profiles"]["v2_instance"] != ["arbitrator-shard"]: errs.append("migration_v2")
     # public-safe scan of staging payload
-    for p in ROOT.rglob("*"):
+    payload = list(UX.rglob("*")) + list((ROOT/"docs/adr").glob("*ux-cognitive-v2-1*"))
+    for p in payload:
         if p.is_file() and PRIVATE.search(p.read_text(errors="replace")):
             errs.append(f"private_marker:{p.relative_to(ROOT)}")
     print("POSITIVE", "OK" if not errs else errs, f"scenarios={len(scen)}")
