@@ -1,0 +1,18 @@
+type: UX_COGNITIVE_SCENARIO
+version: "2.1.0-proposed"
+date: "2026-12-18"
+status: proposed
+scenario_id: orientation-60-seconds
+profile_ref: arbitrator-shard
+purpose: sourced_orientation_answer_under_60_seconds
+preconditions: [derived_view_snapshot_dated, stable_ids, source_pointers_declared]
+steps:
+  - ask_where_things_stand
+  - answer_from_snapshot_with_age_and_source
+  - counter_verify_control_at_real_boundary
+  - name_stale_or_missing_values
+gate: {only_irreversible: [destruction, deletion, push, merge, schema, cost, publication, resident_process, exposure], explicit_go_required: true}
+proof: [snapshot_hash, answer_source, control_exercised_not_only_inventoried]
+success: [exact_sourced_answer_under_60_seconds, stale_snapshot_declared, copy_payload_verified]
+failure: [derived_view_presented_as_source_of_truth, success_message_copies_nothing, undated_snapshot]
+recovery: [regenerate_from_current_source, honest_manual_fallback, retest_boundary]
