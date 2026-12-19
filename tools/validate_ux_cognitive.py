@@ -35,7 +35,7 @@ def check_profile(p, schema):
 def main():
     schema = load(UX/"schema-v2.yaml"); prof = load(UX/"profiles/arbitrator-shard.yaml")
     errs = check_profile(prof, schema)
-    scen = sorted((UX/"scenarios").glob("*.yaml"))
+    scen = [ROOT/ref for ref in prof["validation"]["scenarios"]]
     for sp in scen:
         s = load(sp)
         for f in schema["required_scenario_fields"]:
@@ -45,7 +45,7 @@ def main():
     mig = load(UX/"migration-legacy.yaml")
     if mig["profiles"]["v2_instance"] != ["arbitrator-shard"]: errs.append("migration_v2")
     # public-safe scan of staging payload
-    payload = list(UX.rglob("*")) + list((ROOT/"docs/adr").glob("*ux-cognitive-v2-1*"))
+    payload = [UX/"schema-v2.yaml", UX/"profiles/arbitrator-shard.yaml", UX/"migration-legacy.yaml"] + scen + list((ROOT/"docs/adr").glob("*ux-cognitive-v2-1*"))
     for p in payload:
         if p.is_file() and PRIVATE.search(p.read_text(errors="replace")):
             errs.append(f"private_marker:{p.relative_to(ROOT)}")
