@@ -1,9 +1,11 @@
 type: UX_COGNITIVE_SCHEMA
-version: "2.0.0-proposed"
+version: "2.1.0-proposed"
 date: "2026-12-18"
 status: proposed
 regime_scope: [operative, prescriptive]
-required_fields:
+supersedes: "2.0.0-proposed"
+compatibility: additive_profile_fields_only_legacy_untouched
+required_profile_fields:
   - profile_id
   - display_name
   - description
@@ -16,25 +18,55 @@ required_fields:
   - formats
   - metrics
   - crossrefs
+  - validation
+required_scenario_fields:
+  - scenario_id
+  - profile_ref
+  - purpose
+  - preconditions
+  - steps
+  - gate
+  - proof
+  - success
+  - failure
+  - recovery
+field_rules:
+  profile_id: {type: slug, unique_in_profiles_dir: true}
+  status: {enum: [draft, proposed, verified, committed, published, frozen]}
+  signals: {type: map, each_value_requires: [interpretation, action, encode_durably]}
+  gates:
+    canonical_field: gates.only_irreversible
+    duplicated_lists_must_be_strictly_equal: true
+    only_irreversible: [destruction, deletion, push, merge, schema, cost, publication, resident_process, exposure]
+  shard_manifest:
+    instance_required_not_only_required_list: true
+    required: [identity, scope, inputs, outputs, invariants, canonicity_status, owner, router, closure_criterion]
+    closure_criterion_must_be_observable: true
+  crossrefs:
+    pointer_requires: [target, resolution_mode, validation_mode]
+    private_profiles_never_copied_to_public_repo: true
+    private_pointer_target_must_not_contain_path_or_identity: true
+  validation:
+    scenarios_must_resolve_to_files: true
+    negative_tests_required_minimum: 3
 decision_model:
   arbitration_points: [launch, final_report]
   autonomy_between: full_within_scope
-  gates_only_irreversible: [destruction, deletion, push, merge, schema, cost, publication, resident_process, exposure]
   options_minimum: 3
   options_include: [status_quo, hybrid]
   plain_language_for_gates: true
 proof_model:
   scale: [capture, proposition, verified, committed, published, frozen]
   closure: proven_only
+  evidence: [commit, hash_recomputed, exit_code, positive_test, negative_test, artifact]
+  absence_requires_two_independent_routes: true
   pointer_over_copy: true
-  pointer_declares: [target, resolution_mode, validation_mode]
-shard_manifest:
-  required: [identity, scope, inputs, outputs, invariants, canonicity_status, owner, router, closure_criterion]
-  missing_manifest_is_defect_for_durable_work: true
 metrics:
-  intermediate_go_target: 0
-  repeated_decision_target: 0
-  orientation_answer_seconds_max: 60
-crossrefs:
-  declared_pointers_only: true
-  private_profiles_never_copied_to_public_repo: true
+  intermediate_go: {target: 0, unit: count_per_approved_plan}
+  repeated_decision: {target: 0, unit: count_per_cycle}
+  orientation_answer_seconds: {target_max: 60, unit: seconds_sourced_answer}
+  success_without_artifact: {target: 0, unit: count_per_cycle}
+legacy_migration:
+  rule: no_silent_rewrite
+  machine_unreadable_files_are_named_not_guessed: true
+  migration_requires: [adr, positive_test, negative_test, owner_arbitration]
