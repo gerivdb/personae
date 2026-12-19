@@ -1,20 +1,18 @@
 type: UX_COGNITIVE_SCENARIO
-version: "2.0.0-proposed"
+version: "2.1.0-proposed"
 date: "2026-12-18"
 status: proposed
 scenario_id: arbitration-gate
 profile_ref: arbitrator-shard
+purpose: one_plain_decision_on_irreversible_only
+preconditions: [everything_reversible_prepared, proofs_recomputed, gaps_named]
 steps:
-  - agent_prepares_everything_around_gate
   - present_fact_gap_options_plain_change_recommendation_single_gate
   - arbitrator_decides_once
   - agent_executes_fully_no_intermediate_go
   - single_final_report_with_recomputed_proofs_and_named_gaps
-success:
-  - decision_readable_under_60_seconds
-  - zero_intermediate_confirmation
-  - irreversible_action_only_after_explicit_go
-failure:
-  - jargon_without_definition
-  - filename_or_hash_instead_of_complete_plan
-  - success_claimed_without_artifact
+gate: {only_irreversible: [destruction, deletion, push, merge, schema, cost, publication, resident_process, exposure], explicit_go_required: true}
+proof: [decision_recorded, artifact_or_commit, positive_test, negative_test]
+success: [decision_readable_under_60_seconds, zero_intermediate_confirmation, irreversible_action_only_after_explicit_go]
+failure: [jargon_without_definition, filename_or_hash_instead_of_complete_plan, success_claimed_without_artifact]
+recovery: [reformulate_plain_once, keep_reversible_work_moving, never_reask_decided_point]
