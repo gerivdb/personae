@@ -1,0 +1,18 @@
+type: UX_COGNITIVE_SCENARIO
+version: "2.1.0-proposed"
+date: "2026-12-18"
+status: proposed
+scenario_id: final-report-proofs
+profile_ref: arbitrator-shard
+purpose: closure_only_on_recomputed_proof
+preconditions: [current_source_reopened, before_after_known, unverified_items_listed]
+steps:
+  - state_before_after
+  - attach_artifact_commit_hash_exit_code
+  - run_positive_and_negative_tests
+  - name_gaps_and_remaining_gate_in_one_line_each
+gate: {only_irreversible: [destruction, deletion, push, merge, schema, cost, publication, resident_process, exposure], explicit_go_required: true}
+proof: [hash_recomputed_on_current_source, test_exit_code_zero, negative_test_rejected]
+success: [proven_distinguished_from_attested_and_described, no_false_value, closure_criterion_checked]
+failure: [copied_old_proof, success_message_without_payload, absence_claimed_from_one_route]
+recovery: [downgrade_claim_to_attested_or_described, rerun_on_current_source, keep_shard_open]
