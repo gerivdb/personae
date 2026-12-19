@@ -1,0 +1,19 @@
+type: UX_COGNITIVE_SCENARIO
+version: "2.1.0-proposed"
+date: "2026-12-18"
+status: proposed
+scenario_id: long-plan-autopoietic
+profile_ref: arbitrator-shard
+purpose: long_autonomous_execution_without_episode_by_episode_go
+preconditions: [complete_paste_ready_plan, scope_locked, gates_named, closure_criterion_written]
+steps:
+  - arbitrator_launches_once
+  - executor_runs_minimum_30_tasks_and_self_corrects_reversible_gaps
+  - irreversible_gate_prepared_documented_and_rest_continues
+  - executor_generates_next_longer_plan_from_proven_gaps
+  - single_final_report
+gate: {only_irreversible: [destruction, deletion, push, merge, schema, cost, publication, resident_process, exposure], explicit_go_required: true}
+proof: [task_count, exit_codes, hashes, commits, gaps_proven_not_described]
+success: [zero_intermediate_go, next_plan_longer_and_gap_derived, no_silent_scope_widening]
+failure: [phase_go_requested, plan_delivered_as_filename_only, blocked_task_stops_all_work]
+recovery: [move_effort_to_unblocked_tasks, encode_correction_durably, continue_same_plan]
